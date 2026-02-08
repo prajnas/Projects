@@ -9,6 +9,9 @@ import android.view.View.OnClickListener;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
+
+import java.util.Locale;
 
 public class MainActivity extends Activity {
 	private EditText totalBill;
@@ -49,10 +52,18 @@ public class MainActivity extends Activity {
 	}
 
 	private void setTip(int tip) {
-		float bill = Float.valueOf(totalBill.getText().toString());
-		String totaltip = "$" +  Float.toString(bill*tip/100);
-		totalTip.setText(totaltip);
-		
+		String billText = totalBill.getText().toString().trim();
+		if (billText.isEmpty()) {
+			Toast.makeText(this, "Please enter a bill amount", Toast.LENGTH_SHORT).show();
+			return;
+		}
+		try {
+			float bill = Float.parseFloat(billText);
+			String totaltip = String.format(Locale.US, "$%.2f", bill * tip / 100);
+			totalTip.setText(totaltip);
+		} catch (NumberFormatException e) {
+			Toast.makeText(this, "Please enter a valid number", Toast.LENGTH_SHORT).show();
+		}
 	}
 	
 	@Override
